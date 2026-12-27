@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>PockParty — pass-and-play party games on one phone</title>
+<meta name="description" content="One phone on the table. 2–8 players. Eleven pass-and-play party games in one app — works offline, in English and Bahasa Indonesia.">
+<meta name="theme-color" content="#241b2e">
+<link rel="icon" href="assets/icon.png" type="image/png">
+<style>
+  :root{
+    --ink:#241b2e; --panel:#fffcf4; --raised:#fbe6bc; --bg:#fff3de; --muted:#6f5b68;
+    --accent:#ef6a55; --coral:#f47a68; --gold:#edb53c; --gold-text:#9a6408;
+    --green:#5fbf8c; --good:#2f8f63; --blue:#6bb6e3; --shadow:#c44e3b; --cream:#fff3de;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    background-image:radial-gradient(#f2dcae 1.5px, transparent 1.5px);
+    background-size:16px 16px;
+    font:16px/1.65 "Courier New", ui-monospace, monospace;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--ink); text-decoration-thickness:2px; text-underline-offset:3px}
+  a:hover{color:var(--accent)}
+  .app-bar{background:var(--ink); color:var(--bg); position:sticky; top:0; z-index:20;
+    box-shadow:0 3px 0 rgba(0,0,0,.25)}
+  .app-bar-inner{max-width:1040px; margin:0 auto; padding:10px 16px; display:flex; align-items:center; gap:12px}
+  .app-bar img{width:40px; height:40px; image-rendering:pixelated; border:2px solid var(--bg)}
+  .app-bar .brand{font-weight:bold; font-size:1.15rem; letter-spacing:1px; text-shadow:2px 2px 0 var(--accent)}
+  .top-link{margin-left:auto; color:var(--bg); font-size:.85rem; font-weight:bold; text-decoration:none;
+    padding:7px 9px; border:2px solid rgba(255,243,222,.35)}
+  .top-link:hover{color:var(--ink); background:var(--raised); border-color:var(--ink)}
+  .lang{display:inline-flex; gap:4px; padding:4px; background:rgba(255,243,222,.12)}
+  .lang button{border:2px solid transparent; background:transparent; color:var(--bg);
+    font:inherit; font-weight:bold; font-size:.8rem; padding:6px 10px; cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--gold); color:var(--ink); border-color:var(--ink)}
+  main{max-width:1040px; margin:0 auto; padding:20px 16px 40px}
+  .hero{display:grid; grid-template-columns:1.15fr .85fr; gap:32px; align-items:center; padding:14px 0 10px}
+  .kicker{display:inline-block; font-size:.75rem; font-weight:bold; letter-spacing:1.5px; text-transform:uppercase;
+    background:var(--gold); border:3px solid var(--ink); padding:4px 8px; box-shadow:3px 3px 0 var(--ink)}
+  h1{font-size:clamp(2rem,4.5vw,3.1rem); line-height:1.05; margin:16px 0 12px; letter-spacing:-.5px}
+  h1 span{color:var(--accent)}
+  .lead{font-size:1.02rem; max-width:36rem; margin:0; color:var(--ink)}
+  .cta-row{display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-top:22px}
+  .btn-play{display:inline-flex; align-items:center; gap:12px; background:var(--ink); color:var(--bg);
+    padding:11px 18px; border:3px solid var(--ink); box-shadow:5px 5px 0 var(--shadow);
+    text-decoration:none; font-weight:bold}
+  .btn-play:hover{color:var(--bg); background:#33273f}
+  .btn-play small{display:block; font-size:.58rem; letter-spacing:1px; text-transform:uppercase; opacity:.8; line-height:1.1}
+  .btn-play b{display:block; font-size:1.05rem; line-height:1.15}
+  .btn-secondary{display:inline-block; background:var(--panel); border:3px solid var(--ink);
+    box-shadow:4px 4px 0 var(--ink); padding:11px 16px; text-decoration:none; font-weight:bold; font-size:.9rem}
+  .btn-secondary:hover{background:var(--raised); color:var(--ink)}
+  .phone-card{background:var(--panel); border:4px solid var(--ink); box-shadow:8px 8px 0 var(--shadow);
+    padding:18px; text-align:center}
+  .phone-card img{width:120px; height:120px; image-rendering:pixelated; margin:4px auto 10px; display:block}
+  .phone-card .tokens{display:flex; justify-content:center; gap:8px; margin:8px 0 12px}
+  .token{width:38px; height:38px; border:3px solid var(--ink); display:flex; align-items:center; justify-content:center;
+    font-weight:bold; box-shadow:3px 3px 0 var(--ink); border-radius:50%}
+  .phone-card p{margin:0; font-size:.85rem; color:var(--muted)}
+  .section{margin-top:36px}
+  .section h2{font-size:1.45rem; letter-spacing:.5px; margin:0 0 6px}
+  .section .sub{margin:0 0 16px; color:var(--muted); font-size:.9rem}
+  .games{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px}
+  .game{background:var(--panel); border:3px solid var(--ink); box-shadow:4px 4px 0 var(--ink); padding:12px 14px}
+  .game h3{margin:0 0 4px; font-size:.98rem; letter-spacing:.3px}
+  .game p{margin:0; font-size:.82rem; color:var(--muted); line-height:1.5}
+  .pill{display:inline-block; font-size:.68rem; font-weight:bold; border:2px solid var(--ink);
+    padding:1px 6px; margin-bottom:6px}
+  .pill.table{background:var(--coral)} .pill.showdown{background:var(--blue)}
+  .features{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px}
+  .feature{background:var(--raised); border:3px solid var(--ink); box-shadow:4px 4px 0 var(--ink); padding:14px}
+  .feature b{display:block; margin-bottom:4px; letter-spacing:.3px}
+  .feature p{margin:0; font-size:.86rem; line-height:1.55}
+  .full-party{background:linear-gradient(0deg,#fff6d6,#ffe9a8); border:4px solid var(--ink);
+    box-shadow:6px 6px 0 var(--shadow); padding:20px; margin-top:36px; display:grid;
+    grid-template-columns:1.2fr .8fr; gap:20px; align-items:center}
+  .full-party h2{margin:0 0 6px; font-size:1.3rem; letter-spacing:1px}
+  .full-party p{margin:0; font-size:.9rem; line-height:1.55}
+  .full-party .tag{display:inline-block; background:var(--gold); border:2px solid var(--ink);
+    font-size:.7rem; font-weight:bold; padding:2px 7px; margin-bottom:8px; letter-spacing:1px}
+  footer{max-width:1040px; margin:0 auto; padding:0 16px 44px; font-size:.82rem; color:var(--muted)}
+  footer a{color:var(--ink)}
+  [hidden]{display:none !important}
+  @media (max-width:760px){
+    .hero{grid-template-columns:1fr; gap:20px}
+    .phone-card{max-width:300px; margin:0 auto}
+    .full-party{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<header class="app-bar">
+  <div class="app-bar-inner">
+    <img src="assets/icon.png" alt="PockParty icon">
+    <span class="brand">POCKPARTY</span>
+    <div class="lang" role="group" aria-label="Language / Bahasa">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="id" aria-pressed="false">ID</button>
+    </div>
+    <a class="top-link" href="privacy-policy/" id="privacy-link">Privacy</a>
+  </div>
+</header>
+
+<main>
+  <div id="page-en" lang="en">
+    <section class="hero">
+      <div>
+        <span class="kicker">One phone · 2–8 players · 11 games</span>
+        <h1>Pass the phone.<br><span>Start the party.</span></h1>
+        <p class="lead">PockParty is a pass-and-play party pack for game night, family gatherings, road trips and break time. No accounts, no setup — add the players, pick a game and pass the phone around. Works offline, in English and Bahasa Indonesia.</p>
+        <div class="cta-row">
+          <a class="btn-play" href="https://play.google.com/store/apps/details?id=com.trazire.pockparty">
+            <span>
+              <small>Get it on</small>
+              <b>Google Play</b>
+            </span>
+          </a>
+          <a class="btn-secondary" href="privacy-policy/">Privacy Policy</a>
+        </div>
+      </div>
+      <div class="phone-card">
+        <img src="assets/icon.png" alt="PockParty app icon">
+        <div class="tokens" aria-hidden="true">
+          <span class="token" style="background:var(--coral)">R</span>
+          <span class="token" style="background:var(--blue)">A</span>
+          <span class="token" style="background:var(--green)">B</span>
+          <span class="token" style="background:var(--gold)">S</span>
+        </div>
+        <p>Add 2–8 players · pick a game · pass it around</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Eleven games in one app</h2>
+      <p class="sub">Big-group games for the table and quick duels for two.</p>
+      <div class="games">
+        <div class="game"><span class="pill table">Around the Table</span><h3>Impostor Word</h3><p>One player has a different word. Talk, bluff and vote — catch the impostor or get away with it.</p></div>
+        <div class="game"><span class="pill table">Around the Table</span><h3>Lie Detector</h3><p>One player knows the true answer; everyone else writes a convincing lie. Spot the truth to score.</p></div>
+        <div class="game"><span class="pill table">Around the Table</span><h3>Fake Artist</h3><p>Take turns adding one line to a drawing without giving away the subject — then find the faker.</p></div>
+        <div class="game"><span class="pill table">Around the Table</span><h3>Draw &amp; Pass</h3><p>Write a phrase, draw it, guess the next drawing as the phone goes around. Follow the chain at the end.</p></div>
+        <div class="game"><span class="pill table">Around the Table</span><h3>Charades</h3><p>Hold the phone to your forehead, word facing your team. Tap to pass, tilt to score.</p></div>
+        <div class="game"><span class="pill showdown">Showdown</span><h3>Slime Push</h3><p>Two-player sumo on one phone: hold, aim and shove your rival out of the ring.</p></div>
+        <div class="game"><span class="pill showdown">Showdown</span><h3>Orbit Tug</h3><p>Hold your corner to tug the core toward you, let go to slingshot it. Mind the heat!</p></div>
+        <div class="game"><span class="pill showdown">Showdown</span><h3>Sate Rush</h3><p>Tap the right ingredients as they pass your corner, let them cook and serve the set. Fan the leader!</p></div>
+        <div class="game"><span class="pill showdown">Showdown</span><h3>Sludo</h3><p>Roll a 6 to release a slime, splat lone rivals and merge your stack. First to bring all 4 home wins.</p></div>
+        <div class="game"><span class="pill showdown">Showdown</span><h3>Ular Tangga</h3><p>Snakes and ladders on a 100-tile board — ladders climb, snakes slide, three 6s curse your turn.</p></div>
+        <div class="game"><span class="pill showdown">Showdown</span><h3>Slime Chess</h3><p>A complete 2-player chess duel with a 5+3 blitz clock, tap hints and capture trays.</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Built for the table</h2>
+      <div class="features">
+        <div class="feature"><b>One phone, everyone plays</b><p>Pass-the-phone play designed for 2–8 players sitting together — no extra devices.</p></div>
+        <div class="feature"><b>Works offline</b><p>No accounts, no cloud saves and no online play. Your names, scores and settings stay on your phone.</p></div>
+        <div class="feature"><b>Bilingual</b><p>Play in Bahasa Indonesia or English — switch any time in Settings.</p></div>
+        <div class="feature"><b>Fair ads</b><p>Free with occasional skippable ads only between games — never during a round or on secret, vote, pass, results or settings screens.</p></div>
+      </div>
+    </section>
+
+    <section class="full-party">
+      <div>
+        <span class="tag">ONE-TIME PURCHASE</span>
+        <h2>FULL PARTY</h2>
+        <p>Love the app? One purchase removes all ads forever across every current and future PockParty game. Restores automatically with your Google account on any phone.</p>
+      </div>
+      <div>
+        <a class="btn-secondary" href="https://play.google.com/store/apps/details?id=com.trazire.pockparty">Get PockParty on Google Play</a>
+      </div>
+    </section>
+  </div>
+
+  <div id="page-id" lang="id" hidden>
+    <section class="hero">
+      <div>
+        <span class="kicker">Satu HP · 2–8 pemain · 11 game</span>
+        <h1>Oper HP-nya.<br><span>Mulai pestanya.</span></h1>
+        <p class="lead">PockParty adalah paket game pesta oper-pon sel untuk malam kumpul, acara keluarga, perjalanan jauh dan waktu santai. Tanpa akun dan tanpa persiapan rumit — tambah pemain, pilih game dan oper ponselnya. Bisa dimainkan offline, dalam Bahasa Indonesia dan English.</p>
+        <div class="cta-row">
+          <a class="btn-play" href="https://play.google.com/store/apps/details?id=com.trazire.pockparty">
+            <span>
+              <small>Dapatkan di</small>
+              <b>Google Play</b>
+            </span>
+          </a>
+          <a class="btn-secondary" href="privacy-policy/">Kebijakan Privasi</a>
+        </div>
+      </div>
+      <div class="phone-card">
+        <img src="assets/icon.png" alt="Ikon aplikasi PockParty">
+        <div class="tokens" aria-hidden="true">
+          <span class="token" style="background:var(--coral)">R</span>
+          <span class="token" style="background:var(--blue)">A</span>
+          <span class="token" style="background:var(--green)">B</span>
+          <span class="token" style="background:var(--gold)">S</span>
+        </div>
+        <p>Tambah 2–8 pemain · pilih game · oper HP-nya</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Sebelas game dalam satu aplikasi</h2>
+      <p class="sub">Game grup untuk satu meja dan duel cepat untuk berdua.</p>
+      <div class="games">
+        <div class="game"><span class="pill table">Around the Table</span><h3>Impostor Word</h3><p>Satu pemain dapat kata berbeda. Ngobrol, ngeles dan voting — tangkap penyusupnya atau lolos!</p></div>
+        <div class="game"><span class="pill table">Around the Table</span><h3>Lie Detector</h3><p>Satu pemain tahu jawaban asli; yang lain menulis kebohongan meyakinkan. Temukan yang asli untuk dapat poin.</p></div>
+        <div class="game"><span class="pill table">Around the Table</span><h3>Fake Artist</h3><p>Bergiliran menambah satu garis tanpa membocorkan subjeknya — lalu cari pelukis palsunya.</p></div>
+        <div class="game"><span class="pill table">Around the Table</span><h3>Draw &amp; Pass</h3><p>Tulis frasa, gambar, lalu tebak gambar berikutnya sambil ponsel dioper. Ikuti rantainya di akhir.</p></div>
+        <div class="game"><span class="pill table">Around the Table</span><h3>Charades</h3><p>Tempelkan HP di dahi, kata menghadap timmu. Ketuk untuk lewati, miringkan untuk mencetak poin.</p></div>
+        <div class="game"><span class="pill showdown">Showdown</span><h3>Slime Push</h3><p>Sumo dua pemain di satu ponsel: tahan, bidik dan dorong lawan keluar ring.</p></div>
+        <div class="game"><span class="pill showdown">Showdown</span><h3>Orbit Tug</h3><p>Tahan sudutmu untuk menarik inti, lepaskan untuk melontarkannya. Hati-hati panas!</p></div>
+        <div class="game"><span class="pill showdown">Showdown</span><h3>Sate Rush</h3><p>Ketuk bahan yang tepat saat lewat di sudutmu, biarkan matang dan sajikan. Kipasi yang unggul!</p></div>
+        <div class="game"><span class="pill showdown">Showdown</span><h3>Sludo</h3><p>Lempar 6 untuk mengeluarkan slime, splat lawan sendirian dan gabungkan tumpukanmu. Pertama pulang 4 slime menang.</p></div>
+        <div class="game"><span class="pill showdown">Showdown</span><h3>Ular Tangga</h3><p>Ular tangga di papan 100 petak — tangga naik, ular turun, tiga 6 berturut-turut mengutuk giliranmu.</p></div>
+        <div class="game"><span class="pill showdown">Showdown</span><h3>Slime Chess</h3><p>Duel catur lengkap 2 pemain dengan jam kilat 5+3, petunjuk ketuk dan baki tangkapan.</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Dibuat untuk meja bersama</h2>
+      <div class="features">
+        <div class="feature"><b>Satu HP, semua main</b><p>Permainan oper-ponsel untuk 2–8 pemain yang duduk bersama — tanpa perangkat tambahan.</p></div>
+        <div class="feature"><b>Bisa offline</b><p>Tanpa akun, tanpa cloud save dan tanpa main online. Nama, skor dan pengaturanmu tersimpan di ponsel.</p></div>
+        <div class="feature"><b>Dua bahasa</b><p>Main dalam Bahasa Indonesia atau English — ganti kapan saja di Pengaturan.</p></div>
+        <div class="feature"><b>Iklan yang adil</b><p>Gratis dengan iklan singkat yang bisa dilewati hanya di antara game — tidak pernah saat ronde berlangsung atau di layar rahasia, voting, oper HP, hasil atau pengaturan.</p></div>
+      </div>
+    </section>
+
+    <section class="full-party">
+      <div>
+        <span class="tag">SEKALI BAYAR</span>
+        <h2>FULL PARTY</h2>
+        <p>Suka aplikasinya? Sekali bayar menghapus semua iklan selamanya di semua game PockParty saat ini dan mendatang. Dipulihkan otomatis lewat akun Google-mu di ponsel mana pun.</p>
+      </div>
+      <div>
+        <a class="btn-secondary" href="https://play.google.com/store/apps/details?id=com.trazire.pockparty">Dapatkan PockParty di Google Play</a>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <p>PockParty · Trazire Gamedev Team · <a href="privacy-policy/" id="footer-privacy">Privacy Policy</a> · <a href="mailto:support@trazire.com">support@trazire.com</a></p>
+</footer>
+<script>
+(function(){
+  var buttons = document.querySelectorAll("[data-lang]");
+  var en = document.getElementById("page-en");
+  var id = document.getElementById("page-id");
+  var privacy = document.getElementById("privacy-link");
+  var footerPrivacy = document.getElementById("footer-privacy");
+  function setLang(lang){
+    var isId = lang === "id";
+    en.hidden = isId;
+    id.hidden = !isId;
+    document.documentElement.lang = isId ? "id" : "en";
+    privacy.textContent = isId ? "Privasi" : "Privacy";
+    footerPrivacy.textContent = isId ? "Kebijakan Privasi" : "Privacy Policy";
+    buttons.forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); });
+  }
+  buttons.forEach(function(b){ b.addEventListener("click", function(){ setLang(b.dataset.lang); }); });
+  setLang((navigator.language || "en").toLowerCase().indexOf("id") === 0 ? "id" : "en");
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Privacy Policy — PockParty</title>
+<meta name="description" content="PockParty privacy policy — local-only game data, Google AdMob ads and Google Play purchases.">
+<link rel="icon" href="../assets/icon.png" type="image/png">
+<style>
+  :root{
+    --ink:#241b2e; --panel:#fffcf4; --raised:#fbe6bc; --bg:#fff3de; --muted:#6f5b68;
+    --accent:#ef6a55; --coral:#f47a68; --gold:#edb53c; --gold-text:#9a6408;
+    --green:#5fbf8c; --good:#2f8f63; --blue:#6bb6e3; --shadow:#c44e3b;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    background-image:radial-gradient(#f2dcae 1.5px, transparent 1.5px);
+    background-size:16px 16px;
+    font:16px/1.65 "Courier New", ui-monospace, monospace;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--ink); text-decoration-thickness:2px; text-underline-offset:3px}
+  a:hover{color:var(--accent)}
+  .app-bar{background:var(--ink); color:var(--bg); position:sticky; top:0; z-index:20;
+    box-shadow:0 3px 0 rgba(0,0,0,.25)}
+  .app-bar-inner{max-width:900px; margin:0 auto; padding:10px 16px; display:flex; align-items:center; gap:12px}
+  .app-bar img{width:40px; height:40px; image-rendering:pixelated; border:2px solid var(--bg)}
+  .app-bar .titles{display:flex; flex-direction:column; line-height:1.2}
+  .app-bar .app{font-weight:bold; font-size:1.05rem; letter-spacing:1px}
+  .app-bar .sub{font-size:.72rem; opacity:.8}
+  .top-link{margin-left:auto; color:var(--bg); font-size:.85rem; font-weight:bold; text-decoration:none;
+    padding:7px 9px; border:2px solid rgba(255,243,222,.35)}
+  .top-link:hover{color:var(--ink); background:var(--raised); border-color:var(--ink)}
+  .lang{display:inline-flex; gap:4px; padding:4px; background:rgba(255,243,222,.12)}
+  .lang button{border:2px solid transparent; background:transparent; color:var(--bg);
+    font:inherit; font-weight:bold; font-size:.8rem; padding:6px 10px; cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--gold); color:var(--ink); border-color:var(--ink)}
+  main{max-width:900px; margin:0 auto; padding:18px 16px 48px}
+  .hero{background:var(--panel); border:4px solid var(--ink); box-shadow:6px 6px 0 var(--shadow);
+    padding:20px 22px; margin:8px 0 18px}
+  .hero h1{margin:0 0 8px; font-size:1.65rem; line-height:1.2; letter-spacing:1px}
+  .hero .meta{margin:0; font-size:.86rem; color:var(--muted)}
+  .hero .meta strong{color:var(--ink)}
+  .card{background:var(--panel); border:3px solid var(--ink); box-shadow:5px 5px 0 var(--shadow);
+    padding:16px 20px 6px; margin:14px 0}
+  .card h2{margin:0 0 8px; font-size:1.08rem; line-height:1.3; letter-spacing:.5px}
+  .card h3{margin:14px 0 6px; font-size:.98rem}
+  .card p,.card li{font-size:.94rem}
+  .card p{margin:0 0 12px}
+  .card ul{margin:0 0 12px; padding-left:1.25rem}
+  .card li{margin:4px 0}
+  .card code{background:var(--raised); padding:1px 4px; font-size:.88em}
+  footer{max-width:900px; margin:0 auto; padding:0 16px 40px; font-size:.85rem; color:var(--muted)}
+  footer a{color:var(--ink)}
+  [hidden]{display:none !important}
+</style>
+</head>
+<body>
+<header class="app-bar">
+  <div class="app-bar-inner">
+    <img src="../assets/icon.png" alt="">
+    <div class="titles">
+      <span class="app">POCKPARTY</span>
+      <span class="sub" id="sub">Privacy Policy</span>
+    </div>
+    <div class="lang" role="group" aria-label="Language / Bahasa">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="id" aria-pressed="false">ID</button>
+    </div>
+    <a class="top-link" href="../" id="home-link">← Home</a>
+  </div>
+</header>
+<main>
+  <div id="policy-en" lang="en">
+    <div class="hero">
+      <h1>Privacy Policy</h1>
+      <p class="meta"><strong>Last updated:</strong> 27 December 2026 · <strong>Developer:</strong> Trazire Gamedev Team</p>
+    </div>
+
+    <section class="card">
+      <h2>Information we collect</h2>
+      <p><strong>We do not collect personal information and we have no servers, accounts or cloud storage.</strong> PockParty does not ask you to sign in and does not send your game data to us.</p>
+      <p>The app stores the following on your device only:</p>
+      <ul>
+        <li>Player names, scores, rounds and saved table state.</li>
+        <li>App settings such as language, sound, music, haptics, motion, text size and your Full Party unlock status.</li>
+      </ul>
+      <p>This local data stays on your device, is not backed up by us, and can be removed at any time with <strong>SETTINGS → NEW SESSION</strong>, by clearing the app's storage in Android settings, or by uninstalling the app.</p>
+    </section>
+
+    <section class="card">
+      <h2>Advertising (Google AdMob)</h2>
+      <p>The free version of PockParty shows occasional full-screen interstitial ads served by <strong>Google AdMob</strong>. When an ad is requested, Google and its ad partners may collect and process:</p>
+      <ul>
+        <li>Device identifiers, including the Android advertising ID (AD_ID).</li>
+        <li>IP address and approximate location derived from the network connection.</li>
+        <li>App and ad interactions, such as when an ad is shown, skipped or tapped.</li>
+        <li>Device and diagnostic information (model, operating system, app version, crash and performance data).</li>
+      </ul>
+      <p>This information is used by Google to provide and measure advertising and to prevent fraud and abuse. PockParty does not receive or store your personal information from AdMob. Learn more in <a href="https://policies.google.com/privacy">Google's privacy policy</a> and <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from apps that use its advertising services</a>.</p>
+      <p>For users in the European Economic Area, the United Kingdom and other regions where the law requires it, we use Google's User Messaging Platform (UMP) to ask for your consent before ads are requested. You can change your choice later from <strong>SETTINGS → AD PRIVACY</strong> when it is shown.</p>
+      <p>You can reset or delete your Android advertising ID in your device's Google settings. If you buy <strong>Full Party</strong>, PockParty stops requesting ads and does not start the advertising SDK.</p>
+    </section>
+
+    <section class="card">
+      <h2>Purchases (Google Play Billing)</h2>
+      <p><strong>Full Party</strong> is a one-time purchase handled entirely by <strong>Google Play</strong>. Payment methods and transaction details are processed by Google; PockParty never receives or stores your card or billing details. The app receives a purchase confirmation from Google Play so it can unlock Full Party on your device and restore the purchase on your other devices. See <a href="https://policies.google.com/privacy">Google Play's privacy policy</a>.</p>
+    </section>
+
+    <section class="card">
+      <h2>Permissions</h2>
+      <p>PockParty requests only the permissions needed for advertising and billing:</p>
+      <ul>
+        <li>Internet and network state — to load ads and contact Google Play for purchases.</li>
+        <li>Google Play billing permission — to sell and restore Full Party.</li>
+        <li>Advertising ID — used by Google AdMob as described above.</li>
+      </ul>
+      <p>PockParty does not use the camera, microphone recording, precise location, contacts, or files on your device.</p>
+    </section>
+
+    <section class="card">
+      <h2>Children's privacy</h2>
+      <p>PockParty is intended for general audiences aged 13 and over. PockParty does not knowingly collect personal information from children. If you believe a child has provided us information, contact us at <a href="mailto:support@trazire.com">support@trazire.com</a> and we will take appropriate steps.</p>
+    </section>
+
+    <section class="card">
+      <h2>Data sharing and retention</h2>
+      <p>We do not sell your personal information and we do not share it with anyone except the third-party services described above (Google AdMob and Google Play Billing), which process it under Google's own policies. Local game data stays on your device until you delete it or uninstall the app.</p>
+    </section>
+
+    <section class="card">
+      <h2>Changes to this policy</h2>
+      <p>We may update this policy as the app changes. When we do, we will update the date at the top of this page and, where appropriate, give notice in the app or on the store listing.</p>
+    </section>
+
+    <section class="card">
+      <h2>Contact</h2>
+      <p>Questions about this policy or your data: <a href="mailto:support@trazire.com"><strong>support@trazire.com</strong></a><br>Trazire Gamedev Team</p>
+    </section>
+  </div>
+
+  <div id="policy-id" lang="id" hidden>
+    <div class="hero">
+      <h1>Kebijakan Privasi</h1>
+      <p class="meta"><strong>Terakhir diperbarui:</strong> 27 Desember 2026 · <strong>Pengembang:</strong> Trazire Gamedev Team</p>
+    </div>
+
+    <section class="card">
+      <h2>Informasi yang kami kumpulkan</h2>
+      <p><strong>Kami tidak mengumpulkan informasi pribadi dan kami tidak memiliki server, akun, atau penyimpanan cloud.</strong> PockParty tidak meminta Anda masuk dan tidak mengirim data permainan Anda kepada kami.</p>
+      <p>Aplikasi hanya menyimpan data berikut di perangkat Anda:</p>
+      <ul>
+        <li>Nama pemain, skor, jumlah ronde, dan data meja yang tersimpan.</li>
+        <li>Pengaturan aplikasi seperti bahasa, suara, musik, getaran, animasi, ukuran teks, dan status Full Party Anda.</li>
+      </ul>
+      <p>Data lokal ini tetap di perangkat Anda, tidak kami cadangkan, dan dapat dihapus kapan saja lewat <strong>PENGATURAN → SESI BARU</strong>, menghapus penyimpanan aplikasi di pengaturan Android, atau menghapus aplikasi.</p>
+    </section>
+
+    <section class="card">
+      <h2>Iklan (Google AdMob)</h2>
+      <p>Versi gratis PockParty sesekali menampilkan iklan interstitial layar penuh dari <strong>Google AdMob</strong>. Saat iklan diminta, Google dan mitra iklannya dapat mengumpulkan dan memproses:</p>
+      <ul>
+        <li>Pengenal perangkat, termasuk ID iklan Android (AD_ID).</li>
+        <li>Alamat IP dan perkiraan lokasi dari koneksi jaringan.</li>
+        <li>Interaksi aplikasi dan iklan, seperti saat iklan ditampilkan, dilewati, atau diketuk.</li>
+        <li>Informasi perangkat dan diagnostik (model, sistem operasi, versi aplikasi, data crash dan performa).</li>
+      </ul>
+      <p>Informasi ini digunakan Google untuk menyediakan dan mengukur iklan serta mencegah penipuan dan penyalahgunaan. PockParty tidak menerima atau menyimpan informasi pribadi Anda dari AdMob. Pelajari lebih lanjut di <a href="https://policies.google.com/privacy">kebijakan privasi Google</a> dan <a href="https://policies.google.com/technologies/partner-sites">cara Google menggunakan data dari aplikasi yang memakai layanan iklannya</a>.</p>
+      <p>Untuk pengguna di Kawasan Ekonomi Eropa, Inggris Raya, dan wilayah lain yang diwajibkan hukum, kami memakai Google User Messaging Platform (UMP) untuk meminta persetujuan sebelum iklan diminta. Anda dapat mengubah pilihan nanti lewat <strong>PENGATURAN → PRIVASI IKLAN</strong> saat ditampilkan.</p>
+      <p>Anda dapat mereset atau menghapus ID iklan Android di pengaturan Google perangkat. Jika Anda membeli <strong>Full Party</strong>, PockParty berhenti meminta iklan dan tidak menjalankan SDK iklan.</p>
+    </section>
+
+    <section class="card">
+      <h2>Pembelian (Google Play Billing)</h2>
+      <p><strong>Full Party</strong> adalah pembelian sekali bayar yang diproses sepenuhnya oleh <strong>Google Play</strong>. Metode pembayaran dan detail transaksi diproses oleh Google; PockParty tidak pernah menerima atau menyimpan data kartu atau tagihan Anda. Aplikasi menerima konfirmasi pembelian dari Google Play untuk membuka Full Party di perangkat Anda dan memulihkan pembelian di perangkat lain. Lihat <a href="https://policies.google.com/privacy">kebijakan privasi Google Play</a>.</p>
+    </section>
+
+    <section class="card">
+      <h2>Izin</h2>
+      <p>PockParty hanya meminta izin yang diperlukan untuk iklan dan pembelian:</p>
+      <ul>
+        <li>Internet dan status jaringan — untuk memuat iklan dan menghubungi Google Play untuk pembelian.</li>
+        <li>Izin Google Play Billing — untuk menjual dan memulihkan Full Party.</li>
+        <li>ID Iklan — digunakan Google AdMob seperti dijelaskan di atas.</li>
+      </ul>
+      <p>PockParty tidak memakai kamera, perekaman mikrofon, lokasi presisi, kontak, atau file di perangkat Anda.</p>
+    </section>
+
+    <section class="card">
+      <h2>Privasi anak</h2>
+      <p>PockParty ditujukan untuk audiens umum berusia 13 tahun ke atas. PockParty tidak dengan sengaja mengumpulkan informasi pribadi dari anak-anak. Jika Anda yakin seorang anak telah memberikan informasi kepada kami, hubungi kami di <a href="mailto:support@trazire.com">support@trazire.com</a> dan kami akan mengambil langkah yang sesuai.</p>
+    </section>
+
+    <section class="card">
+      <h2>Berbagi dan penyimpanan data</h2>
+      <p>Kami tidak menjual informasi pribadi Anda dan tidak membagikannya kepada siapa pun selain layanan pihak ketiga di atas (Google AdMob dan Google Play Billing), yang memprosesnya sesuai kebijakan Google masing-masing. Data permainan lokal tetap di perangkat Anda sampai Anda menghapusnya atau menghapus aplikasi.</p>
+    </section>
+
+    <section class="card">
+      <h2>Perubahan kebijakan</h2>
+      <p>Kami dapat memperbarui kebijakan ini seiring perubahan aplikasi. Jika demikian, kami akan memperbarui tanggal di halaman ini dan, bila perlu, memberi tahu di dalam aplikasi atau halaman toko.</p>
+    </section>
+
+    <section class="card">
+      <h2>Kontak</h2>
+      <p>Pertanyaan tentang kebijakan ini atau data Anda: <a href="mailto:support@trazire.com"><strong>support@trazire.com</strong></a><br>Trazire Gamedev Team</p>
+    </section>
+  </div>
+</main>
+<footer>
+  <p>PockParty · <a href="../" id="footer-home">Back to PockParty</a> · <a href="mailto:support@trazire.com">support@trazire.com</a></p>
+</footer>
+<script>
+(function(){
+  var buttons = document.querySelectorAll("[data-lang]");
+  var en = document.getElementById("policy-en");
+  var id = document.getElementById("policy-id");
+  var sub = document.getElementById("sub");
+  var home = document.getElementById("home-link");
+  var footer = document.getElementById("footer-home");
+  function setLang(lang){
+    var isId = lang === "id";
+    en.hidden = isId;
+    id.hidden = !isId;
+    document.documentElement.lang = isId ? "id" : "en";
+    sub.textContent = isId ? "Kebijakan Privasi" : "Privacy Policy";
+    home.textContent = isId ? "← Beranda" : "← Home";
+    footer.textContent = isId ? "Kembali ke PockParty" : "Back to PockParty";
+    buttons.forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); });
+  }
+  buttons.forEach(function(b){ b.addEventListener("click", function(){ setLang(b.dataset.lang); }); });
+  setLang((navigator.language || "en").toLowerCase().indexOf("id") === 0 ? "id" : "en");
+})();
+</script>
+</body>
+</html>
