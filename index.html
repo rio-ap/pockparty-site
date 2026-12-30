@@ -84,6 +84,12 @@
     font-size:.7rem; font-weight:bold; padding:2px 7px; margin-bottom:8px; letter-spacing:1px}
   footer{max-width:1040px; margin:0 auto; padding:0 16px 44px; font-size:.82rem; color:var(--muted)}
   footer a{color:var(--ink)}
+  .phone-frame{width:min(250px,100%); margin:0 auto; border:8px solid var(--ink); border-radius:30px; overflow:hidden; background:#000; box-shadow:8px 8px 0 var(--shadow);}
+  .phone-frame img{display:block; width:100%; height:auto;}
+  .shots{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:18px; margin-top:14px;}
+  .shot-card{background:var(--panel); border:3px solid var(--ink); box-shadow:5px 5px 0 var(--ink); padding:10px;}
+  .shot-card .phone-frame{width:100%; max-width:230px; border-width:6px; border-radius:22px; box-shadow:none; margin:0 auto 8px;}
+  .shot-card p{margin:6px 0 0; font-size:11px; color:var(--muted); text-align:center; line-height:1.4;}
   [hidden]{display:none !important}
   @media (max-width:760px){
     .hero{grid-template-columns:1fr; gap:20px}
@@ -122,15 +128,8 @@
           <a class="btn-secondary" href="privacy-policy/">Privacy Policy</a>
         </div>
       </div>
-      <div class="phone-card">
-        <img src="assets/icon.png" alt="PockParty app icon">
-        <div class="tokens" aria-hidden="true">
-          <span class="token" style="background:var(--coral)">R</span>
-          <span class="token" style="background:var(--blue)">A</span>
-          <span class="token" style="background:var(--green)">B</span>
-          <span class="token" style="background:var(--gold)">S</span>
-        </div>
-        <p>Add 2–8 players · pick a game · pass it around</p>
+      <div class="phone-frame">
+        <img src="assets/screenshots/01_lobby.png" alt="PockParty lobby with four players and game categories" width="1080" height="1920">
       </div>
     </section>
 
@@ -162,6 +161,18 @@
       </div>
     </section>
 
+    <section class="section">
+      <h2>Inside the app</h2>
+      <p class="sub">Real screens from PockParty — the lobby, game picker, a secret word card, table talk and results.</p>
+      <div class="shots">
+        <div class="shot-card"><div class="phone-frame"><img src="assets/screenshots/01_lobby.png" alt="PockParty lobby with four players" loading="lazy"></div><p>Lobby — 2–8 players, pick a game</p></div>
+        <div class="shot-card"><div class="phone-frame"><img src="assets/screenshots/02_pick_a_game.png" alt="Around the Table game grid" loading="lazy"></div><p>Around the Table — 5 group games</p></div>
+        <div class="shot-card"><div class="phone-frame"><img src="assets/screenshots/03_impostor_word_card.png" alt="Impostor Word secret word card showing RAINBOW" loading="lazy"></div><p>Impostor Word — secret word card</p></div>
+        <div class="shot-card"><div class="phone-frame"><img src="assets/screenshots/04_impostor_word_discussion.png" alt="Impostor Word table talk countdown screen" loading="lazy"></div><p>Table talk — who had the other word?</p></div>
+        <div class="shot-card"><div class="phone-frame"><img src="assets/screenshots/05_impostor_word_results.png" alt="Impostor Word results and vote tally showing ESCAPED!" loading="lazy"></div><p>Results — vote tally and points</p></div>
+      </div>
+    </section>
+
     <section class="full-party">
       <div>
         <span class="tag">ONE-TIME PURCHASE</span>
@@ -190,15 +201,8 @@
           <a class="btn-secondary" href="privacy-policy/">Kebijakan Privasi</a>
         </div>
       </div>
-      <div class="phone-card">
-        <img src="assets/icon.png" alt="Ikon aplikasi PockParty">
-        <div class="tokens" aria-hidden="true">
-          <span class="token" style="background:var(--coral)">R</span>
-          <span class="token" style="background:var(--blue)">A</span>
-          <span class="token" style="background:var(--green)">B</span>
-          <span class="token" style="background:var(--gold)">S</span>
-        </div>
-        <p>Tambah 2–8 pemain · pilih game · oper HP-nya</p>
+      <div class="phone-frame">
+        <img src="assets/screenshots/01_lobby.png" alt="Lobi PockParty dengan empat pemain dan kategori game" width="1080" height="1920">
       </div>
     </section>
 
@@ -227,6 +231,18 @@
         <div class="feature"><b>Bisa offline</b><p>Tanpa akun, tanpa cloud save dan tanpa main online. Nama, skor dan pengaturanmu tersimpan di ponsel.</p></div>
         <div class="feature"><b>Dua bahasa</b><p>Main dalam Bahasa Indonesia atau English — ganti kapan saja di Pengaturan.</p></div>
         <div class="feature"><b>Iklan yang adil</b><p>Gratis dengan iklan singkat yang bisa dilewati hanya di antara game — tidak pernah saat ronde berlangsung atau di layar rahasia, voting, oper HP, hasil atau pengaturan.</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Tampilan aplikasi</h2>
+      <p class="sub">Tangkapan layar asli PockParty — lobi, pilihan game, kartu kata rahasia, diskusi dan hasil.</p>
+      <div class="shots">
+        <div class="shot-card"><div class="phone-frame"><img src="assets/screenshots/01_lobby.png" alt="Lobi PockParty dengan empat pemain" loading="lazy"></div><p>Lobi — 2–8 pemain, pilih game</p></div>
+        <div class="shot-card"><div class="phone-frame"><img src="assets/screenshots/02_pick_a_game.png" alt="Pilihan game Around the Table" loading="lazy"></div><p>Around the Table — 5 game grup</p></div>
+        <div class="shot-card"><div class="phone-frame"><img src="assets/screenshots/03_impostor_word_card.png" alt="Kartu kata rahasia Impostor Word RAINBOW" loading="lazy"></div><p>Impostor Word — kartu kata rahasia</p></div>
+        <div class="shot-card"><div class="phone-frame"><img src="assets/screenshots/04_impostor_word_discussion.png" alt="Layar diskusi Impostor Word" loading="lazy"></div><p>Diskusi — siapa yang dapat kata lain?</p></div>
+        <div class="shot-card"><div class="phone-frame"><img src="assets/screenshots/05_impostor_word_results.png" alt="Hasil Impostor Word dan rekap voting ESCAPED!" loading="lazy"></div><p>Hasil — rekap voting dan poin</p></div>
       </div>
     </section>
 
